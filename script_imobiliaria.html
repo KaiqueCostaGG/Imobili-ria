@@ -1,0 +1,46 @@
+let imovelAnteriorDestacado = null;
+
+function filtrarImoveis() {
+    const tipoSelecionado = document.getElementById('tipo_imovel').value;
+    const todosImoveis = document.querySelectorAll('.imovel');
+    let contador = 0;
+
+    todosImoveis.forEach(imovel => {
+        if (tipoSelecionado === 'todos' || imovel.classList.contains(tipoSelecionado)) {
+            imovel.style.display = 'block';
+            contador++;
+        } else {
+            imovel.style.display = 'none';
+        }
+    });
+
+    document.getElementById('contador_imoveis').textContent = contador;
+    console.log(`Filtro aplicado: ${tipoSelecionado}. Total encontrado: ${contador}`);
+}
+
+/**
+ * Função 2: Aplica um destaque visual a um imóvel específico.
+ * Remove o destaque do imóvel anterior (se houver).
+ * @param {string} idImovel - O ID do elemento DIV do imóvel a ser destacado.
+ */
+function destacarImovel(idImovel) {
+    const imovelAtual = document.getElementById(idImovel);
+
+    if (imovelAnteriorDestacado && imovelAnteriorDestacado !== idImovel) {
+        const elementoAnterior = document.getElementById(imovelAnteriorDestacado);
+        if (elementoAnterior) {
+            elementoAnterior.classList.remove('destacado');
+        }
+    }
+
+    imovelAtual.classList.toggle('destacado');
+
+    if (imovelAtual.classList.contains('destacado')) {
+        imovelAnteriorDestacado = idImovel;
+        alert(`O imóvel ${imovelAtual.querySelector('h3').textContent} foi destacado!`);
+    } else {
+        imovelAnteriorDestacado = null;
+    }
+}
+
+window.onload = filtrarImoveis;
